@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Logs - VulnLab{% endblock %}
+{% block content %}
+<h1><i class="fas fa-list-alt"></i> System Logs</h1>
+
+<div class="card" style="margin-bottom: 20px;">
+    <div style="display: flex; gap: 10px;">
+        <a href="/logs" class="btn {% if not level_filter %}btn-primary{% else %}btn-secondary{% endif %} btn-sm">All</a>
+        <a href="/logs?level=INFO" class="btn {% if level_filter == 'INFO' %}btn-primary{% else %}btn-secondary{% endif %} btn-sm">INFO</a>
+        <a href="/logs?level=WARNING" class="btn {% if level_filter == 'WARNING' %}btn-primary{% else %}btn-secondary{% endif %} btn-sm">WARNING</a>
+        <a href="/logs?level=ERROR" class="btn {% if level_filter == 'ERROR' %}btn-primary{% else %}btn-secondary{% endif %} btn-sm">ERROR</a>
+    </div>
+</div>
+
+<div class="card">
+    {% if logs %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Timestamp</th>
+                <th>Level</th>
+                <th>Source</th>
+                <th>Message</th>
+                <th>IP Address</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for log in logs %}
+            <tr>
+                <td>{{ log.id }}</td>
+                <td>{{ log.timestamp }}</td>
+                <td>
+                    <span class="badge badge-{% if log.level == 'ERROR' %}error{% elif log.level == 'WARNING' %}warning{% else %}info{% endif %}">
+                        {{ log.level }}
+                    </span>
+                </td>
+                <td>{{ log.source }}</td>
+                <td>{{ log.message }}</td>
+                <td>{{ log.ip_address }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p style="color: #888; text-align: center; padding: 20px;">No log entries found.</p>
+    {% endif %}
+</div>
+{% endblock %}

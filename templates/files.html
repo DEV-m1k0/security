@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Files - VulnLab{% endblock %}
+{% block content %}
+<h1><i class="fas fa-folder"></i> File Manager</h1>
+
+<div class="card">
+    <h2 style="color: #e94560; margin-bottom: 15px;"><i class="fas fa-upload"></i> Upload File</h2>
+    <form method="POST" action="/upload" enctype="multipart/form-data">
+        <div style="display: flex; gap: 10px; align-items: center;">
+            <input type="file" name="file" style="flex: 1;" required>
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-upload"></i> Upload
+            </button>
+        </div>
+    </form>
+</div>
+
+<div class="card">
+    <h2 style="color: #e94560; margin-bottom: 15px;"><i class="fas fa-files"></i> Uploaded Files</h2>
+    {% if files %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Filename</th>
+                <th>Size</th>
+                <th>Uploaded By</th>
+                <th>Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for file in files %}
+            <tr>
+                <td>{{ file.id }}</td>
+                <td><i class="fas fa-file"></i> {{ file.filename }}</td>
+                <td>{{ file.file_size }} bytes</td>
+                <td>{{ file.username }}</td>
+                <td>{{ file.upload_date }}</td>
+                <td>
+                    <a href="/download?file={{ file.stored_name }}" class="btn btn-secondary btn-sm">
+                        <i class="fas fa-download"></i> Download
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p style="color: #888; text-align: center; padding: 20px;">
+        <i class="fas fa-folder-open" style="font-size: 2em; display: block; margin-bottom: 10px; color: #0f3460;"></i>
+        No files uploaded yet.
+    </p>
+    {% endif %}
+</div>
+{% endblock %}

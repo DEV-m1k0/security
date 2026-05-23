@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Search - VulnLab{% endblock %}
+{% block content %}
+<h1><i class="fas fa-search"></i> Search</h1>
+
+<div class="card">
+    <form method="GET" action="/search">
+        <div style="display: flex; gap: 10px;">
+            <input type="text" name="q" value="{{ query }}" placeholder="Search users by name, username or email..." style="margin-bottom: 0;">
+            <button type="submit" class="btn btn-primary" style="white-space: nowrap;">
+                <i class="fas fa-search"></i> Search
+            </button>
+        </div>
+    </form>
+</div>
+
+{% if query %}
+<div class="card">
+    <h2 style="color: #e94560; margin-bottom: 15px;">Results for: {{ query | safe }}</h2>
+
+    {% if results %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Full Name</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in results %}
+            <tr>
+                <td>{{ row[0] }}</td>
+                <td>{{ row[1] }}</td>
+                <td>{{ row[2] }}</td>
+                <td>{{ row[3] | safe }}</td>
+                <td>
+                    <a href="/user/{{ row[0] }}" class="btn btn-secondary btn-sm"><i class="fas fa-eye"></i></a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p style="color: #888; margin-top: 10px;">Found {{ results|length }} result(s)</p>
+    {% else %}
+    <p style="color: #888;">No results found for your query.</p>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}

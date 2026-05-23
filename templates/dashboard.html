@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - VulnLab{% endblock %}
+{% block content %}
+<h1><i class="fas fa-chart-line"></i> Dashboard</h1>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-number">{{ total_users }}</div>
+        <div class="stat-label"><i class="fas fa-users"></i> Total Users</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ total_notes }}</div>
+        <div class="stat-label"><i class="fas fa-sticky-note"></i> Total Notes</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ total_files }}</div>
+        <div class="stat-label"><i class="fas fa-file"></i> Total Files</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ total_logs }}</div>
+        <div class="stat-label"><i class="fas fa-list-alt"></i> Log Entries</div>
+    </div>
+</div>
+
+<div class="card">
+    <h2 style="color: #e94560; margin-bottom: 15px;"><i class="fas fa-clock"></i> Recent Activity</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Time</th>
+                <th>Level</th>
+                <th>Source</th>
+                <th>Message</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for log in recent_logs %}
+            <tr>
+                <td>{{ log.timestamp }}</td>
+                <td>
+                    <span class="badge badge-{% if log.level == 'ERROR' %}error{% elif log.level == 'WARNING' %}warning{% else %}info{% endif %}">
+                        {{ log.level }}
+                    </span>
+                </td>
+                <td>{{ log.source }}</td>
+                <td>{{ log.message }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

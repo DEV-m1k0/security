@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Settings - VulnLab{% endblock %}
+{% block content %}
+<h1><i class="fas fa-cog"></i> Settings</h1>
+
+<div class="card">
+    <form method="POST" action="/settings">
+        <table>
+            <thead>
+                <tr>
+                    <th>Setting</th>
+                    <th>Value</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for setting in settings %}
+                <tr>
+                    <td style="font-weight: 600; color: #e94560;">{{ setting.key }}</td>
+                    <td>
+                        <input type="text" name="{{ setting.key }}" value="{{ setting.value }}" style="margin-bottom: 0;">
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <div style="margin-top: 20px;">
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-save"></i> Save Settings
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}
